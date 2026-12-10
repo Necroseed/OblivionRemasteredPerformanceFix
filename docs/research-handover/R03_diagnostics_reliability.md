@@ -1,0 +1,7 @@
+# Diagnostic data integrity and bounded capture reliability
+
+An archive-complete state is not a capture-complete state. In one historically reviewed R402 session valid PresentMon rows were retained but measured coverage was only partial. A positive readback or a normal process exit cannot establish a full interval history. Keep exact session identity, explicit time domain, start/stop coverage, loss indicators and known/unknown frame generation status. Rounded or ambiguous timestamps must not be used to assign an exact causal frame.
+
+The R388 archive fixtures demonstrated verified publication before cleanup, conservative retention of uncertain inputs, and recovery after partial cleanup in the tested scenarios. They did not prove real-world game routing, power-loss behavior or live measurement coverage. R394 offline joins had scoped positive tests but counterexamples for general incomplete/inconsistent inputs; real native observed provenance and automatic ETW control were not accepted. The proposed collaboration is offline analysis methodology only, not a new sampler, background service or change to security settings.
+
+A maintainer can reuse these lessons without importing a private collector or receiving raw logs. Synthetic fixtures should cover missing intervals, inconsistent eligibility, ambiguous identities, partial data and explicit unknown state. Existing upstream collection and benchmark tools already implement their own safeguards; this is a complementary research note, not a replacement.
