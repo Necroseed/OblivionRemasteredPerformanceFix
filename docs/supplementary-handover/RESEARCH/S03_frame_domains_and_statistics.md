@@ -1,0 +1,11 @@
+# Frame-domain discipline, PresentMon windows and legacy statistics
+
+The existing upstream benchmark has QPC-based PresentMon support, hitch/stack analysis and reciprocal-percentile low FPS reporting. The P01 clarification already covers the distinction between reciprocal percentiles and means of the slowest intervals. Do not replace these existing facilities merely because the archived fork used a different convention.
+
+The additional historical R173 method was reviewed against PresentMon 2.6. Its application-frame inputs are CPUStartQPCTimeInMs and MsBetweenAppStart. The original comparison method fixed application identity, PID and swapchain, demanded consecutive ordered application intervals within the selected window, at least 1,000 complete application frames and at least 95% coverage. Its interval span check compared measured elapsed time with the reported interval sum, with a tolerance of max(2 ms, 0.2% of span). Frame generation was separately controlled rather than inferred from the presence of CSV rows. The historical R181 review covered source behavior; it did not independently repeat the user-CSV analysis. The old parser is not submitted as a generally qualified standalone tool here.
+
+Report separately the game-thread interval, native application-frame interval and presented/display interval. An application-frame average is 1000 divided by mean interval in ms; slowest-fraction means and reciprocal percentile thresholds answer different questions. Do not pool across domains, replace absent records with zeros or interpret a game-thread duration as a display FPS figure without a valid matching frame domain. Keep the low-FPS convention explicit. Fixed process identity, ordered interval boundaries and completeness matter as much as the scalar result.
+
+An early suspected vanilla sample (R98) contained 4,762 frames over 181.187 s and reported 26.2751 average / 17.9655 low FPS; its early 0–30 s portion averaged 32.9004, the 30–150 s portion 25.018 and the final portion 24.7419. This illustrates drift and warmup/scene selection, not a verified vanilla-versus-mod effect. The early comparison should not be used as a controlled baseline.
+
+These are additional data-contract and interpretation notes; no replay, new analysis of raw data or new capture was performed.

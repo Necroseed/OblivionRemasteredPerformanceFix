@@ -1,0 +1,5 @@
+# Optional unittest execution markers
+
+An unchanged historical standard-library adapter for trusted, explicitly authorized Python unittest suites. The marker inventory is intended for independent review before execution. Each observed case reports PASS, FAIL, PARTIAL or NOT_RUN; a successful process exit by itself is insufficient evidence of complete execution. This is not a security sandbox: discovery imports test modules. Only use with code already authorized for execution. Do not treat a receipt or discovered test list as authorization.
+
+Historical WF012 qualification includes MarkerAdapter.test_real_unittest_adapter_skip_and_fail and test_empty_inventory_blocked in tests/test_workflow_012.py. The original qualification exercised success, failure, skip and subtest skip; it rejected empty inventory. The broader workflow suite is deliberately excluded. Its total is not the number of tests of this adapter. No new test was performed. The adapter is optional, separate from the benchmark, build and release pipelines; owner approval and rights confirmation remain required.

@@ -1,0 +1,10 @@
+# Early performance experiments: useful negative controls
+
+Earlier V-series and R-series work identified several potential bottlenecks but also demonstrated why uncontrolled configuration comparisons are unreliable.
+
+* R48: a selected historical gameplay trace averaged 27.81 game-thread periods per second, falling to 21.95 in the final 30-second segment. The recorded EndPhysics group averaged 23.67 ms per frame, while the instrumented ticks within that group accounted for 0.338 ms. This was a large unexplained accounting residual, not an exclusive physics computation time or a proven dependency owner.
+* R105 and R106: two historical short configuration comparisons showed opposite directions for the same nominal combat option. The reference averages were 41.4182 and 41.3581 FPS; the candidate averages were 43.6817 and 40.0775 FPS, approximately +5.47% and -3.10% respectively. The reference was relatively stable but the candidate was not. There was no robust causal speedup and the option was not promoted on that evidence.
+* R108: the intended dual-CCD affinity mechanism never activated. The observed three-arm measurements cannot support either a positive or negative claim about that mechanism. The full log durations also differed from the selected 180-second PresentMon windows.
+* R101/R103: short configuration comparisons had conflicting overall and common-window effects, with CPU clock differences and scene/order confounding. An observed mean difference is not equivalent to an intervention effect.
+
+The practical value is negative knowledge: distinguish an unactivated mechanism from a failed hypothesis, use matching intervals, retain failed or ambiguous runs, and avoid interpreting wall-clock accounting residuals as proven exclusive CPU work. Earlier experimental time-step and NPC behavior changes were not qualified as equivalent gameplay; no configuration, native implementation, save file or raw trace is offered. These observations are historical aggregates, not new measurements or results for upstream 2.0.0.

@@ -1,0 +1,9 @@
+# Reusable synthetic qualification and case coverage
+
+The historical WF012 evidence filter distinguished exit status and claimed success from proof that the required cases actually executed. In an archived no-compiler demonstration, a runner returned exit zero with a success-looking summary despite observing zero of 26 required cases. The filter classified this as incomplete rather than PASS. This was a controlled reporting demonstration, not evidence that a real historical production build lacked its compiler.
+
+Freeze the expected case identifiers independently of the result. Record each executed case, its disposition, and a link to the original evidence. Missing execution is NOT_RUN, incomplete or ambiguous coverage is PARTIAL, and a real failure overrides an apparent success. Unexpected, duplicate and malformed records do not satisfy expected cases. An exit code and a complete inventory are both necessary context; neither alone demonstrates correctness. The optional unittest marker adapter is a small example and is separate from build orchestration. It requires trusted, already authorized tests and is not a sandbox.
+
+Historical R138 regression techniques include boundary arithmetic, contradictory aggregate bounds, sentinel values, malformed inputs, deterministic duplicate handling and retained-window markers. S01 illustrates synthetic identity, lifetime and ambiguity checks. The broader private retrospective fixtures include engine-specific behavior and unqualified adapters; they are not exported. A synthetic pass establishes the tested model and cases only, never automatic native behavior, security or gameplay equivalence.
+
+The method can be considered independently of the historical private workflow or provider integrations. No new test was performed for this handover.
